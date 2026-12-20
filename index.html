@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>chromalectronica
+  </title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+    <video id="bgVideo" muted loop playsinline></video>
+
+    <div id="mainRow">
+
+        <div id="pixelDump"></div>
+        
+        <div id="panels">
+            <div class="panel">
+                <canvas id="originalCanvas"></canvas>
+
+                <label class="upload">
+                    Upload
+                    <input type="file" accept="video/*" id="videoInput" hidden />
+                </label>
+
+                <button id="cameraBtn" class="btn3">Enable Camera</button>
+            </div>
+
+            <div class="panel">
+                <canvas id="processedCanvas"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="controls">
+        <div id="button-container">
+            <button class ="btn" id="pauseBtn" disabled>⏯</button>
+            <button class ="btn" id="freezeBtn" disabled>❆</button>
+            <button class ="btn" id="frameBackBtn" disabled>⏴</button>
+            <button class ="btn" id="frameForwardBtn" disabled>⏵</button>
+            <button class ="btn" id="recordBtn" disabled>⏺</button>
+            <span id="recordTimer" style="display: None;">00:00</span>
+            <button class ="btn2" id="saveBtn" style="display: None;">Save</button>
+            <button class ="btn2" id="discardBtn" style="display: None;">Discard</button>
+            <button class ="btn2" id="saveMidiBtn" style="display: None;">Save MIDI</button>
+        </div>
+
+        <label>
+            Master Volume:
+            <input type="range" id="masterVol" min="0" max="100" value="75">
+            <span id="masterVolume">75%</span>
+        </label>
+
+        <label>
+            Video Volume:
+            <input type="range" id="videoVol" min="0" max="100" value="0">
+            <span id="videoVolume">0%</span>
+        </label>
+
+        <label>
+            Audio Channel:
+            <button class="toggle-btn" id="monoButton">Stereo</button>
+        </label>
+
+        <label>
+            Oscilator Volume:
+            <input type="range" id="volumeSlider" min="0" max="100" value="50">
+            <span id="volumeValue">50%</span>
+        </label>
+        <span class="plus">+</span>
+
+        <label>
+            Sample Resolution:
+            <input type="range" id="pixelSlider" min="1" max="64" step="1" value="16">
+            <span id="pixelValue">16x16</span>
+        </label>
+        <span class="plus">+</span>
+
+        <label>
+            Difference Threshold:
+            <input type="range" id="diffSlider" min="0" max="765" step="1" value="0">
+            <span id="diffValue">0</span>
+        </label>
+        <span class="plus">+</span>
+
+        <label>
+            FPS:
+            <input type="range" id="fpsSlider" min="0.0033" max="1" step="0.0033" value="1">
+            <span id="fpsLabel">30 FPS</span>
+        </label>
+
+        <label>
+            Speed:
+            <input type="range" id="speedSlider" min="0.1" max="2" step="0.05" value="1">
+            <span id="speedLabel">1.00×</span>
+        </label>
+        <span class="plus">+</span>
+
+        <label>
+            Harmonic Saturation:
+        </label>
+        <div class="visualizer-container">
+            <canvas id="harmonicCanvas" width="300" height="150" style="border: 2px solid hsla(0, 0%, 100%, 0.3);"></canvas>
+        </div>
+        <label>
+            Maximum Harmonics:
+            <input type="range" id="harmonicSlider" min="1" max="128" step="1" value="8">
+            <span id="harmonicValue">8</span>
+        </label>
+        <label>
+            Waveform:
+            <button id="waveTypeBtn">Sawtooth</button>
+        </label>
+
+
+        <span class="plus">+</span>
+
+        <label>
+            Stereo Width:
+            <input type="range" id="stereoSlider" min="0" max="100" step="1" value="100">
+            <span id="stereoValue">100</span>
+        </label>
+        <span class="plus">+</span>
+
+        <label>
+            Chromatic Key Mapper:
+        </label>
+
+        <div id="piano">
+            <button class="white-left" data-note="C"></button>
+            <button class="white-middle" data-note="D"></button>
+            <button class="white-right" data-note="E"></button>
+            <button class="white-left" data-note="F"></button>
+            <button class="white-middle" data-note="G"></button>
+            <button class="white-middle" data-note="A"></button>
+            <button class="white-right" data-note="B"></button>
+
+            <button class="black-key" data-note="C#"></button>
+            <button class="black-key" data-note="D#"></button>
+            <button class="black-key" data-note="F#"></button>
+            <button class="black-key" data-note="G#"></button>
+            <button class="black-key" data-note="A#"></button>
+        </div>
+
+
+        <label>
+            A4 Tuning:
+            <input type="range" id="a4Slider" min="415" max="466" step="1" value="440">
+            <span id="a4Value">440</span>
+        </label>
+
+        <label>
+            Key Variation:
+            <input type="range" id="variationSlider" min="0" max="100" step="1" value="10">
+            <span id="variationValue">10</span>
+        </label>
+
+        <label>
+            Octave Variation:
+            <input type="range" id="octaveSlider" min="0" max="100" step="1" value="0">
+            <span id="octaveValue">0</span>
+        </label>
+
+        <label>
+            Min Octave:
+            <input type="range" id="minOctaveSlider" min="0" max="8" step="1" value="3">
+            <span id="minOctaveValue">3</span>
+        </label>
+
+        <label>
+            Max Octave:
+            <input type="range" id="maxOctaveSlider" min="0" max="8" step="1" value="6">
+            <span id="maxOctaveValue">6</span>
+        </label>
+        <span class="plus">+</span>
+
+
+
+
+
+
+        <div class="effect-module" id="modRouting">
+            <label>
+                Video Audio/Mic Routing
+                <button id="routingBtn" class="toggle-btn">Dry</button>
+            </label>
+        </div>
+
+        <span class="plus">+</span>
+
+        <!--compressor-->
+        <div class="effect-module" id="modComp">
+            <label>Compressor
+                <button id="compToggle" class="toggle-btn">ON</button>
+            </label> 
+            <label>Threshold: 
+                <input type="range" id="compThresh" min="-100" max="0" step="1" value="-24"> 
+                <span id="compThreshVal">-24dB</span>
+            </label>
+            <label>Knee: 
+                <input type="range" id="compKnee" min="0" max="40" step="1" value="30"> 
+                <span id="compKneeVal">30</span>
+            </label>
+            <label>Ratio: 
+                <input type="range" id="compRatio" min="1" max="20" step="0.5" value="4"> 
+                <span id="compRatioVal">4:1</span>
+            </label>
+            <label>Attack: 
+                <input type="range" id="compAttack" min="0" max="1" step="0.001" value="0.01"> 
+                <span id="compAttackVal">0.010s</span>
+            </label>
+            <label>Release: 
+                <input type="range" id="compRelease" min="0" max="1" step="0.01" value="0.25"> 
+                <span id="compReleaseVal">0.25s</span>
+            </label>
+        </div>
+
+        <span class="plus">+</span>
+
+        <!--ensemble-->
+        <div class="effect-module" id="modEns">
+            <label>Ensemble
+                <button id="ensToggle" class="toggle-btn">ON</button>
+            </label> 
+            <label>Base Delay: 
+                <input type="range" id="ensBase" min="0.001" max="0.1" step="0.001" value="0.02"> 
+                <span id="ensBaseVal">0.020s</span>
+            </label>
+            <label>LFO Rate: 
+                <input type="range" id="ensRate" min="0.05" max="20" step="0.01" value="0.2"> 
+                <span id="ensRateVal">0.20Hz</span>
+            </label>
+            <label>LFO Depth: 
+                <input type="range" id="ensDepth" min="0" max="0.05" step="0.001" value="0.005"> 
+                <span id="ensDepthVal">0.005s</span>
+            </label>
+        </div>
+
+        <span class="plus">+</span>
+
+        <!--filter-->
+        <div class="effect-module" id="modFilter">
+            <label>Filter
+                <button id="filterToggle" class="toggle-btn">ON</button>
+            </label> 
+            <label>Type: 
+                <select id="filterType">
+                    <option value="lowpass">Lowpass</option>
+                    <option value="highpass">Highpass</option>
+                    <option value="bandpass">Bandpass</option>
+                    <option value="lowshelf">Lowshelf</option>
+                    <option value="highshelf">Highshelf</option>
+                    <option value="peaking">Peaking</option>
+                    <option value="notch">Notch</option>
+                    <option value="allpass">Allpass</option>
+                </select>
+            </label>
+            <label>Frequency: 
+                <input type="range" id="filtFreq" min="20" max="20000" step="1" value="1000"> 
+                <span id="filtFreqVal">1000Hz</span>
+            </label>
+            <label>Resonance: 
+                <input type="range" id="filtRes" min="0.0001" max="100" step="0.1" value="1"> 
+                <span id="filtResVal">1.0</span>
+            </label>
+            <label>Detune: 
+                <input type="range" id="filtDetune" min="-1200" max="1200" step="1" value="0"> 
+                <span id="filtDetuneVal">0 cents</span>
+            </label>
+            <label>Gain: 
+                <input type="range" id="filtGain" min="-40" max="40" step="1" value="0"> 
+                <span id="filtGainVal">0dB</span>
+            </label>
+        </div>
+
+        <span class="plus">+</span>
+
+        <!--delay-->
+        <div class="effect-module" id="modDelay">
+            <label>Delay
+                <button id="delayToggle" class="toggle-btn">ON</button>
+            </label> 
+            <label>Time: 
+                <input type="range" id="delayTime" min="0" max="5" step="0.001" value="0.5"> 
+                <span id="delayTimeVal">0.500s</span>
+            </label>
+            <label>Feedback: 
+                <input type="range" id="delayFb" min="0" max="0.99" step="0.01" value="0.4"> 
+                <span id="delayFbVal">40%</span>
+            </label>
+            <label>Mix: 
+                <input type="range" id="delayMix" min="0" max="1" step="0.01" value="0.5"> 
+                <span id="delayMixVal">50%</span>
+            </label>
+        </div>
+
+        <span class="plus">+</span>
+
+        <!--reverb-->
+        <div class="effect-module" id="modReverb">
+            <label>Reverb
+                <button id="revToggle" class="toggle-btn">ON</button>
+            </label> 
+            <label>Pre-Delay: 
+                <input type="range" id="revPre" min="0" max="500" step="1" value="20"> 
+                <span id="revPreVal">20ms</span>
+            </label>
+            <label>Decay Time: 
+                <input type="range" id="revDecay" min="0.1" max="15" step="0.1" value="4.0"> 
+                <span id="revDecayVal">4.0s</span>
+            </label>
+            <label>Shimmer HPF: 
+                <input type="range" id="shimFreq" min="500" max="10000" step="10" value="3000"> 
+                <span id="shimFreqVal">3000Hz</span>
+            </label>
+            <label>Shimmer Feedback: 
+                <input type="range" id="shimFb" min="0" max="0.95" step="0.01" value="0.2"> 
+                <span id="shimFbVal">20%</span>
+            </label>
+            <label>Mix: 
+                <input type="range" id="revMix" min="0" max="1" step="0.01" value="0.5"> 
+                <span id="revMixVal">50%</span>
+            </label>
+        </div>
+
+        <span class="plus">+</span>
+
+        <!--limiter-->
+        <div class="effect-module" id="modLimiter">
+            <label>Limiter
+                <button id="limitToggle" class="toggle-btn">ON</button>
+            </label> 
+            <label>Threshold: 
+                <input type="range" id="limitThresh" min="-60" max="0" step="0.1" value="-0.5"> 
+                <span id="limitThreshVal">-0.5dB</span>
+            </label>
+            <label>Knee: 
+                <input type="range" id="limitKnee" min="0" max="40" step="1" value="0"> 
+                <span id="limitKneeVal">0</span>
+            </label>
+            <label>Ratio: 
+                <input type="range" id="limitRatio" min="1" max="20" step="0.5" value="20"> 
+                <span id="limitRatioVal">20:1</span>
+            </label>
+            <label>Attack: 
+                <input type="range" id="limitAttack" min="0" max="1" step="0.001" value="0.001"> 
+                <span id="limitAttackVal">0.001s</span>
+            </label>
+            <label>Release: 
+                <input type="range" id="limitRelease" min="0" max="1" step="0.01" value="0.1"> 
+                <span id="limitReleaseVal">0.10s</span>
+            </label>
+            <label>Gain: 
+                <input type="range" id="postGain" min="0" max="2" step="0.01" value="1"> 
+                <span id="postGainVal">1.00x</span>
+            </label>
+        </div>
+
+
+
+    </div>
+</div>
+
+<video id="video" loop playsinline></video>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

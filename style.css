@@ -1,0 +1,528 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a0a;
+  font-family: monospace;
+  color: #fff;
+}
+
+#controls {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 1em;
+  z-index: 10;
+  height: calc(100vh - 40px);;
+  overflow-y: scroll;
+  direction: rtl;
+  padding-left: 8px;
+  line-height: 2;
+}
+
+#controls > * {
+  direction: ltr;
+}
+
+.plus {
+  display: block;
+  margin: 3px 0;
+}
+
+
+
+#controls label {
+  color: hsla(0, 0%, 100%, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#controls label:hover{
+  color: white;
+}
+
+#controls input {
+  margin-left: 8px;
+}
+
+
+#waveTypeBtn {
+  cursor: pointer;
+  background-color: #00000000;
+  color: hsla(0, 0%, 100%, 0.8);
+  font-size: 1em;
+  font-family: monospace;
+  border: 1px solid currentColor;
+  padding: 0.3rem;
+}
+
+#waveTypeBtn:hover {
+  color: hsla(0, 0%, 100%, 1);
+}
+
+#waveTypeBtn:active {
+  transform: translateY(1px);
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#panels {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+.panel {
+  position: relative;
+  background: black;
+  overflow: hidden;
+  
+
+  /* responzive square */
+  width: min(50vmin, 100vw);
+  aspect-ratio: 1 / 1;
+}
+
+#mainRow {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 100vw;
+  height: 100vh;
+}
+
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+
+/* enable camera button*/
+.upload,
+.btn3 {
+  padding: 0.5rem 0.5rem;
+  font-family: monospace;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.699);
+  color: hsla(0, 0%, 100%, 0.8);
+  font-size: 1em;
+  cursor: pointer;
+  user-select: none;
+  border: none;
+}
+
+
+.upload {
+  bottom: 40px;
+}
+
+.btn3 {
+  bottom: 10px;
+}
+
+.upload:hover,
+.btn3:hover {
+  color: hsl(0, 0%, 100%);
+  text-decoration: underline;
+}
+
+/* SSSLIIIIIDDDEEERRERRRRRRRRRRRRRRR*/
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 200px;
+  height: 20px;
+
+  background: transparent;
+  cursor: pointer;
+}
+
+/*track*/
+
+/* WebKit */
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  background: hsla(0, 0%, 100%, 0.8);
+}
+
+/* Firefox */
+input[type="range"]::-moz-range-track {
+  height: 4px;
+  background: hsla(0, 0%, 100%, 0.8);
+}
+
+/*thumb*/
+
+/*webkit */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+
+  width: 8px;
+  height: 16px;
+  margin-top: -6px; /*aligns thumb with track*/
+
+  background: hsla(0, 0%, 100%, 0.8);
+
+}
+
+/*ff */
+input[type="range"]::-moz-range-thumb {
+  width: 8px;
+  height: 16px;
+
+  background: hsla(0, 0%, 100%, 0.8);
+}
+
+/*hovers*/
+
+input[type="range"]:hover::-webkit-slider-thumb {
+  background: #ffffff;
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+  background: #ffffff;
+}
+
+input[type="range"]:hover::-moz-range-thumb {
+  background: #ffffff;
+}
+
+input[type="range"]:active::-moz-range-thumb {
+  background: #ffffff;
+}
+
+input[type="range"]:hover::-webkit-slider-runnable-track {
+  background: hsl(0, 0%, 100%);
+}
+
+/* Firefox */
+input[type="range"]:hover::-moz-range-track {
+  background: hsl(0, 0%, 100%);
+}
+
+
+
+/*SCROOLLLBARRRR*/
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff00; 
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #ffffff80;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: #ffffff;
+}
+
+
+/*pixelinfo*/
+#pixelDump {
+  height: 100vh;
+  color: hsla(0, 0%, 100%, 0.8);
+  font-family: monospace;
+  font-size: 0.7em;
+  line-height: 1;
+  overflow-y: scroll;
+  white-space: pre;
+  padding: 6px;
+
+  text-align: right;
+  z-index: 1;
+}
+
+#bgVideo {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+
+  object-fit: cover;
+  filter: blur(30px) brightness(0.5);
+  scale: 1.05;
+
+  z-index: 0;
+  pointer-events: none;
+}
+
+
+
+/* top buttons*/
+button,
+.btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.btn {
+  padding: 0.8rem 2rem;
+  background-color: #00000000;
+  color: hsla(0, 0%, 100%, 0.8);
+  font-size: 2em;
+}
+
+.btn:hover {
+  color: hsla(0, 0%, 100%, 1);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  color: hsla(0, 0%, 100%, 0.3);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn.is-active {
+  color: white;
+}
+
+.btn.is-rec {
+  color: rgb(255, 0, 0);
+}
+
+/* buttons for rec */
+button,
+.btn2 {
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.btn2 {
+  padding: 0.8rem 1rem;
+  font-family: monospace;
+  background-color: #00000000;
+  color: hsla(0, 0%, 100%, 0.8);
+  font-size: 1em;
+}
+
+.btn2:hover {
+  color: hsla(0, 0%, 100%, 1);
+  text-decoration: underline;
+}
+
+.btn2:active {
+  transform: translateY(1px);
+}
+
+#recordTimer{
+  font-size: 1em;
+  padding: 0.8rem 1rem;
+  color: hsla(0, 0%, 100%, 0.8);
+}
+
+#button-container {
+  display: flex;
+  align-items: center;
+}
+
+
+/* --- key mapper ---- */
+#piano {
+  display: flex;
+  position: relative;
+  height: 300px;
+  user-select: none;
+}
+
+/*---white keys--- */
+.white-left,
+.white-middle,
+.white-right {
+  position: relative;
+  width: 60px;
+  height: 300px;
+  background: transparent;
+}
+
+.white-left::before,
+.white-middle::before,
+.white-right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: transparent;
+  border: 2px solid hsla(0,0%,100%,0.8);
+  transition: 0.1s ease;
+}
+
+.white-left::before {
+  clip-path: polygon(
+    0% 100%, 
+    100% 100%,
+    100% 63%,
+    72% 63%,
+    72% 0%,
+    0% 0%,
+    0 100%
+  );
+}
+.white-middle::before {
+  clip-path: polygon(
+    0% 100%, 
+    100% 100%,
+    100% 63%,
+    72% 63%,
+    72% 0%,
+    27% 0%,
+    27% 63%,
+    0% 63%,
+    0 100%
+  );
+}
+.white-right::before {
+  clip-path: polygon(
+    0% 100%, 
+    100% 100%,
+    100% 0%,
+    27% 0%,
+    27% 63%,
+    0% 63%,
+    0 100%
+  );
+}
+
+.white-left.active::before,
+.white-middle.active::before,
+.white-right.active::before {
+  background: hsla(0,0%,100%,0.8);
+}
+
+.white-left:hover::before,
+.white-middle:hover::before,
+.white-right:hover::before {
+  background: white;
+}
+
+/* ---black keyss --- */
+.black-key {
+  position: absolute;
+  top: 0;
+  width: 34px;
+  height: 190px;
+  background: transparent;
+  border: 2px solid hsla(0,0%,100%,0.8);
+  z-index: 3;
+  transition: 0.1s ease;
+}
+
+.black-key[data-note="C#"] { left: 42px; }
+.black-key[data-note="D#"] { left: 102px; }
+.black-key[data-note="F#"] { left: 222px; }
+.black-key[data-note="G#"] { left: 282px; }
+.black-key[data-note="A#"] { left: 342px; }
+
+.black-key.active {
+  background: hsla(0,0%,100%,0.6);
+}
+
+.black-key:hover {
+  background: white;
+}
+
+
+/**FIX WHEN HOME!!!!!!!!!!!!!!!!!!*/
+.white-left.is-off,
+.white-middle.is-off,
+.white-right.is-off,
+.black-key.is-off {
+  border-color: hsla(0,0%,100%,0.3);
+}
+
+
+/** to disable effects **/
+
+.effect-module.disabled-fx {
+  color: hsla(0, 0%, 100%, 0.3);
+}
+.effect-module.disabled-fx input[type="range"],
+.effect-module.disabled-fx select,
+.effect-module.disabled-fx button:not(.toggle-btn) {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+
+.toggle-btn {
+  cursor: pointer;
+  background-color: #00000000;
+  color: hsla(0, 0%, 100%, 0.8);
+  font-size: 1em;
+  font-family: monospace;
+  border: 1px solid currentColor;
+  padding: 0.3rem;
+}
+
+.toggle-btn:hover {
+  color: hsla(0, 0%, 100%, 1);
+}
+
+.toggle-btn:active {
+  transform: translateY(1px);
+}
+
+#filterType {
+  cursor: pointer;
+  background-color: transparent;
+  color: hsla(0, 0%, 100%, 0.8);
+  font-size: 1em;
+  font-family: monospace;
+  border: 1px solid currentColor;
+  padding: 0.3rem;
+  outline: none;
+  border-radius: 0;
+
+  appearance: auto; 
+}
+
+#filterType:hover {
+  color: hsla(0, 0%, 100%, 1);
+}
+
+#filterType option {
+  background-color: #111;
+  color: white;
+  font-family: monospace;
+}
+
+.disabled-fx #filterType {
+  opacity: 0.3;
+  pointer-events: none;
+  color: hsla(0, 0%, 100%, 0.3);
+}
