@@ -526,3 +526,53 @@ button,
   pointer-events: none;
   color: hsla(0, 0%, 100%, 0.3);
 }
+
+
+/* #phone css */
+@media (max-width: 768px) {
+  #app {
+    align-items: flex-start;
+  }
+
+  #mainRow {
+    width: 40%;
+    margin-left: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+
+  #panels {
+    width: 100%;
+    order: -1;
+  }
+
+  .panel {
+    width: 100%;
+  }
+
+  #pixelDump {
+    width: 100%;
+    height: auto;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  #controls {
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100dvh;
+    padding: 8px 8px 32px;
+    overflow: auto;
+  }
+
+  #controls input[type="range"] {
+    min-width: 0;
+    max-width: 40%;
+  }
+
+  #button-container {
+    flex-wrap: wrap;
+  }
+}
